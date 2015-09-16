@@ -6,7 +6,7 @@ The Evolutionary framework used is [JEAF] (https://github.com/GII/JEAF) and the 
 
 The wiki is divided into various parts:
 
-Setting Up
+[Setting Up](Setting Up)
 
 Simulation
 
