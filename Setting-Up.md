@@ -16,6 +16,21 @@ The simulator comes in a compressed file that can be put anywhere on the file sy
 
 For JEAF to be able to communicate with the V-REP simulator the continuous remoteApi server should be activated ([V-REP manual](http://www.coppeliarobotics.com/helpFiles/)). The server should be activated by default but it is always better to check the "remoteApiConnections.txt" file inside the V-REP folder, also in this file the value of the port used to connect to the simulator server is set. 
 
+##Simulation
+
+The simulation scene files can be found in the Maze folder (/VREPControl/Maze/).
+
+The file MazeBuilder01.ttt contains all that is needed for the evolution of a robot with no sensors to take place. This file receives the parameters from the main evolutionary algorithms in java, builds a maze for the robot, runs the simulation and returns a fitness to the main algorithm, for it to work properly, the file should be opened with V-REP and the script associated with the InitControl object should be modified.
+
+Inside the InitControl object script are four lines that load the basic parts of the maze like this:
+
+    shandle = simLoadModel("/home/.../V-REP/corridors/StraigthCorr.ttm")
+
+and should be modified to reflect the location of the model files in the file system, the model files can be found inside the corridors folder under the Maze folder (/VREPControl/Maze/).
+
+More information about the simulation can be found in the Simulation section of this wiki. 
+
+
 ###Parallel Execution
 
 Several copies of the simulator can be created; to copy the simulator just copy all the files contained in the compressed file and put them on a different folder, for example copy them to /home/../V-REP/Vrep0/ and /home/../V-REP/Vrep1/. The numbering makes them easier to call later from the main evolutionary algorithms in java.
@@ -39,14 +54,3 @@ After restarting the user session in Ubuntu MPJ should be ready to work.
 
 
 
-##Simulation
-
-The simulation scene files can be found in the Maze folder (/VREPControl/Maze/).
-
-The file MazeBuilder01.ttt contains all that is needed for the evolution of a robot with no sensors to take place. This file receives the parameters from the main evolutionary algorithms in java, builds a maze for the robot, runs the simulation and returns a fitness to the main algorithm, for it to work properly, the file should be opened with V-REP and the script associated with the InitControl object should be modified.
-
-Inside the InitControl object script are four lines that load the basic parts of the maze like this:
-
-    shandle = simLoadModel("/home/.../V-REP/corridors/StraigthCorr.ttm")
-
-and should be modified to reflect the location of the model files in the file system, the model files can be found inside the corridors folder under the Maze folder (/VREPControl/Maze/).
