@@ -32,7 +32,7 @@ More information about the simulation can be found in the Simulation section of 
 
 ## JEAF and Java
 
-The Java language was chosen for this project since there already are evolutionary frameworks that can be used directly, being JEAF one example. The JEAF libraries and classes must be included in the path when building the Java code in order for it to work properly. The JEAF jar files and other libraries that it depends upon are included in the /VREPControl/lib/ folder.
+The Java language was chosen for this project since there already are evolutionary frameworks that can be used with some minor modifications or just configuring parameters, being JEAF one example. The JEAF libraries and classes must be included in the path when building the Java code in order for it to work properly. The JEAF jar files and other libraries that it depends upon are included in the /VREPControl/lib/ folder.
 
 Also, for communicating with the simulator, the file "libremoteApiJava.so", that can be found in the folder /programming/remoteApiBindings/java/lib/64Bit inside V-REP files, must be also on the java path; the coppelia package, which can be found also on /programming/remoteApiBindings/java, should be included in the path too.
 
