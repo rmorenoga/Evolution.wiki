@@ -78,11 +78,10 @@ where `nil` indicates the function to obtain the suffix of the module that the r
     teta2 = simReceiveData(2,'next')
     teta3 = simReceiveData(3,'last')
 
+Each time step the script calculates a step of the oscillator during the [actuation part](http://www.coppeliarobotics.com/helpFiles/en/childScripts.htm) of the simulation, the phase parameter `teta1` is sent to the next and last neighbors and their phase information is received, finally the output of the oscillator is used to set the rotational actuator target position:
 
-
-
-
-
+    angle = (math.pi/2)*(offset1+(math.cos(teta1)*ampli1))
+    simSetJointTargetPosition(centralMotor,angle)
 
 
 
