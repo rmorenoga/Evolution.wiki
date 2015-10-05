@@ -28,7 +28,7 @@ Inside the InitControl object script are four lines that load the basic parts of
 
 and should be modified to reflect the location of the model files in the file system, the model files can be found inside the corridors folder under the Maze folder (/VREPControl/Maze/).
 
-More information about the simulation can be found in the Simulation section of this wiki. 
+More information about the simulation can be found in the [Simulation](Simulation) section of this wiki. 
 
 ## JEAF and Java
 
