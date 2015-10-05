@@ -16,6 +16,8 @@ Each module possesses a set of 6 proximity sensors, as simulated IR sensors, whi
 
 The module building process was based on the first tutorial of the V-REP [manual] (http://www.coppeliarobotics.com/helpFiles/en/bubbleRobTutorial.htm) and more in information about how to build robots in V-REP can be found there.
 
+#Java Messages and Parameters
+
 #Control Script
 
 Each robot model or element can have its own script on V-REP, in the case of the basic module the control script is attached to the modnorth part as in the following picture:
@@ -84,5 +86,117 @@ Each time step the script calculates a step of the oscillator during the [actuat
     simSetJointTargetPosition(centralMotor,angle)
 
 
+#Initialization Script
 
-#Java Messages and Parameters
+The initialization script is associated to the InitControl object in the simulation, this script receives the robot morphology parameters builds the robot. The general robot building process is as follows:
+
+    angle=0
+	
+	robotHandleOrig=simGetObjectHandle("modNorth") 
+	
+	--saving the current selection of objects (if any)
+	   oldSelection=simGetObjectSelection()
+	
+	   --removing the current objects selection
+	   simRemoveObjectFromSelection(sim_handle_all)
+	
+	   --selecting only the original robot to duplicate
+	   simAddObjectToSelection(sim_handle_single,robotHandleOrig)
+	
+	    --copy / paste the original robot to its current location
+	    --simCopyPasteSelectedObjects() Deprecated
+		copied = simCopyPasteObjects({robotHandleOrig},1)
+	
+	   --rotate first module to desired orientation
+		simSetObjectOrientation(robotHandleOrig,robotHandleOrig,{0,0,ori[1]*math.pi/2})
+	
+		--assign the newly copied robot s handle as robotHandleCopy
+	     -- robotHandleCopy=simGetObjectLastSelection()
+			robotHandleCopy = copied[1]
+
+		--storing the last base robot to attach force sensor
+	      robotHandleBase=robotHandleOrig 
+	
+	   --get the latest copy robot's position
+	   robotpos=simGetObjectPosition(robotHandleCopy,-1)
+	
+	   -- teleport the copy robot to an other location different from the just copied/paste one
+		 simSetObjectPosition(robotHandleCopy,-1,{0,robotpos[2]+0.25,robotpos[3]})
+	     
+		--change robot orientation
+	     simSetObjectOrientation(robotHandleCopy,robotHandleCopy,{0,0,ori[2]*math.pi/2})--math.pi/2
+	
+	    --add Force Sensor as a rigid link between modules
+	      sensorHandle=simCreateForceSensor(0,{0,1,10,0,0},{0.05,100.0,10.0,0.0,0.0},nil)
+	
+		--position the sensor before attaching
+	      simSetObjectPosition(sensorHandle,-1,{0,robotpos[2]+0.075,robotpos[3]})
+	    
+	    --get the copy robot's south side handle
+	      jointchild=simGetObjectChild(robotHandleCopy,0)
+	      southchild=simGetObjectChild(jointchild,0)
+	
+		--attach Force Sensor to copy robot
+	      simSetObjectParent(sensorHandle,southchild,true)
+	
+	    --attach Force Sensor to base robot
+	      simSetObjectParent(robotHandleBase,sensorHandle,true)
+
+The script first copies the robot to the next position, changes its orientation and attaches a force sensor between the two now consecutive modules. The building process is repeated until all the required robots are placed forming a chain.
+
+This scripts is also constantly measuring the position of the robot in the environment and checking if the termination condition is met, if it is, it sends the results of the test back to Java.
+
+    if (Goal) then
+		out[1] = 0
+		out[2] = timer
+		data = simPackFloats(out)
+		simSetStringSignal('Position',data)
+		simSetIntegerSignal("finished",1)
+		--simPauseSimulation()
+	end
+
+	if (timer>10) then
+		if (CurrentTPart<1) then
+			-- Normalize Distance
+			sum = 0
+			for i=1,#mseq,1 do
+				sum = sum + TPoints[i][7]
+			end
+			Dout = D/sum
+			if(Dout>1) then
+				Dout = 1
+			end
+			--print(Dout)
+			-- Send to Java
+			out[1] = Dout
+			out[2] = 0
+			data = simPackFloats(out)
+			simSetStringSignal('Position',data)
+			simSetIntegerSignal("finished",1)
+		    --simPauseSimulation()
+		end
+	end
+	
+	if (timer>maxTime) then
+	-- Normalize Distance
+		sum = 0
+		for i=1,#mseq,1 do
+			sum = sum + TPoints[i][7]
+		end
+		Dout = D/sum
+		if(Dout>1) then
+			Dout = 1
+		end
+		--print(D)
+		--print(sum)
+		-- Send to Java
+		out[1] = Dout
+		out[2] = 0
+		data = simPackFloats(out)
+		simSetStringSignal('Position',data)
+		simSetIntegerSignal("finished",1)
+		--simPauseSimulation()
+	end	
+
+For the specific method by which the script measures the position of the robot in the maze see the Simulated Environment section.
+
