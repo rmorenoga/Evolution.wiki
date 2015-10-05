@@ -18,6 +18,29 @@ The module building process was based on the first tutorial of the V-REP [manual
 
 #Java Messages and Parameters
 
+The parameters needed to define the robot morphology and the environment for testing in simulation are sent from the Java program by using the remoteAPI functions that come with V-REP. For this to work the continuous remoteAPI server must be enabled in V-REP (it is enabled by default but it is better to check the remoteApiConnections.txt inside the simulator files). 
+
+Messages from Java come encoded in a String format signal and have specific identifiers, for example the message identified by `NumberandOri` is decoded by using the following function:
+
+    data = simGetStringSignal("NumberandOri") 
+
+Depending on how it was encoded in the Java side the signal the message can contain either one value or an array of values, for example the `NumberandOri` message contains an array with the number of modules to use in the simulation, their orientation, and the max time allowed for the simulation, and must be unpacked:
+
+    data = simUnpackInts(data)
+		robotCount = data[1]-1
+		maxTime = data[2]
+		--print(robotCount)
+		for i=1,robotCount+1,1 do
+			ori[i] = data[i+2]
+			--print(ori[i])
+		end
+
+
+There are four signals coming and going from the InitControl script: `NumberandOri` which was described earlier, `Maze` which contains the information about the environment, `finished` which signals that the simulation has met one of the termination conditions, and `Position` which communicates the Java side the results of the simulation. 
+
+ 
+
+
 #Control Script
 
 Each robot model or element can have its own script on V-REP, in the case of the basic module the control script is attached to the modnorth part as in the following picture:
