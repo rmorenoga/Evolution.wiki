@@ -220,7 +220,7 @@ Also if the results data is not sent correctly or not sent at all the program wi
 						continue;
 					}
 
-This method uses the `ProcessBuilder` class to terminate the simulator using the `killall` linux command and restarts it in headless mode with the `MazeBuilder` scene opened. Check the [JEAF Main Class](JEAF Main Class) to see a similar process.
+This method uses the `ProcessBuilder` class to terminate the simulator using the `killall` linux command and restarts it in headless mode with the `MazeBuilder` scene opened. Check the JEAF Main Class section to see a similar process.
 
 
 
