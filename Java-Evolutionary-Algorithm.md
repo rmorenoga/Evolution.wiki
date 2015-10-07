@@ -1,17 +1,93 @@
 The evolutionary algorithm runs on the Java side, the JEAF evolutionary algorithm framework is used as a basis to set up the process. JEAF provides a library of classes that can be used to configure and run different types of evolutionary algorithms. Three parts have to be defined in order for JEAF to work: An objective function class, a main class and a configuration file.
 
+#JEAF Main Class
+
+A JEAF main class example can be found [here](../../blob/master/VREPControl/src/examples/EvoJEAFMaze.java).
+ 
+The JEAF main class has two main purposes, the first one is to create the objects necessary for the evolutionary algorithm to run, this also includes providing the location of the configuration file to these objects, and the second one is starting the simulator in headless mode for the simulation to run.
+
+## Starting the simulator
+
+In order to start the simulator the `ProcessBuilder` class is used. The `ProcessBuilder` class provides a way to run terminal commands and programs in the host OS directly from Java. `ProcessBuilder` requires a directory from which it can run the program, the directory where V-REP is located, and a file (`System/log`) to which it can redirect the program's output.
+
+    String vrepcommand = new String("./vrep" + 0 + ".sh");
+    /* Initialize a v-rep simulator */
+		try {
+
+			ProcessBuilder qq = new ProcessBuilder(vrepcommand, "-h",
+					"/home/rodrigo/V-REP/Modular/Maze/MazeBuilder01.ttt");
+
+			qq.directory(new File("/home/rodrigo/V-REP/Vrep" + 0 + "/"));
+
+			File log = new File("Simout/log");
+			qq.redirectErrorStream(true);
+			qq.redirectOutput(Redirect.appendTo(log));
+			qq.start();
+			Thread.sleep(10000);
+		} catch (Exception e) {
+			System.out.println(e.toString());
+			e.printStackTrace();
+		}
+
+The class constructor receives the command to be run on the terminal, in this case `vrepcommand` contains the V-REP simulator executable file name, `-h` indicates that the simulator will be run on headless mode and the last part contains a file that is opened when the simulator starts.
+
+## Starting the Evolutionary Algorithm 
+
+To start the evolutionary algorithm an `EAFFacade`, `EvolutionaryAlgorithm` and `StopTest` objects must be created, a built in random number generator must be initialized and the path to a configuration file must be provided:
+
+    EAFRandom.init(seed != -Long.MAX_VALUE ? seed : System
+				.currentTimeMillis());
+
+		EAFFacade facade = new EAFFacade();
+		EvolutionaryAlgorithm algorithm;
+		StopTest stopTest;
+		EAFRandom.init();
+		// Provide the configuration file location
+		algorithm = facade.createAlgorithm("./"
+				+ "bin/examples/EvoconfigMaze.xml");
+		stopTest = facade.createStopTest("./"
+				+ "bin/examples/EvoconfigMaze.xml"); 
+
+JEAF will set up its classes to run the evolutionary algorithm based on the parameters specified in the configuration file. The evolutionary algorithm can then be started:
+
+    // Start the evolutionary process
+		facade.resolve(stopTest, algorithm);
+
+## Closing the simulator
+
+Once the evolutionary algorithm has met any of the termination criteria specified in the configuration file the main class will proceed to close the simulator by issuing a `killall -r vrep` command in the terminal, by using the `ProcessBuilder` class again
+
+    // Kill all the v-rep processes
+		try {
+
+			ProcessBuilder qq = new ProcessBuilder("killall", "vrep" + 0);
+			File log = new File("Simout/log");
+			qq.redirectErrorStream(true);
+			qq.redirectOutput(Redirect.appendTo(log));
+			Process p = qq.start();
+			int exitVal = p.waitFor();
+			System.out.println("Terminated vrep" + 0 + " with error code "
+					+ exitVal);
+		} catch (Exception e) {
+			System.out.println(e.toString());
+			e.printStackTrace();
+		}
+
+
+ 
+
 #Objective Function
 
 The objective function determines how the fitness is measured. A general objective function receives the information needed to evaluate an individual or a solution in the evolutionary algorithm, evaluates it and returns the corresponding fitness. 
 
-An objective function class example can be checked [here](../../blob/master/VREPControl/src/evolutionJEAFParallelRemote/CalcFitnessMazeRS234.java) and will be described below. 
+An objective function class example can be found [here](../../blob/master/VREPControl/src/examples/CalcFitnessMaze.java).
 
 ## Packing parameters
-The method in charge of performing the evaluation on the objective function class is `evaluate`, this method receives and individual from the evolutionary algorithm as a real number (Double) array.  
+The objective function class uses the `evaluate` method to evaluate an individual, this method receives and individual from the evolutionary algorithm as a real number (Double) array.  
 
     public double evaluate(double[] values) {
 
-this `values` are then packed as a string [signal](http://www.coppeliarobotics.com/helpFiles/en/meansOfCommunication.htm) by using the java [remoteApi](http://www.coppeliarobotics.com/helpFiles/en/remoteApiOverview.htm) functions provided by V-REP:  
+The `values` array contents are then packed as a string [signal](http://www.coppeliarobotics.com/helpFiles/en/meansOfCommunication.htm) by using the java [remoteApi](http://www.coppeliarobotics.com/helpFiles/en/remoteApiOverview.htm) functions provided by V-REP:  
 
                 // Pack Floats into one String data signal
 		FloatWA ControlParam = new FloatWA(3);
@@ -40,7 +116,7 @@ Other parameters necessary for the simulation are also packed into string signal
 		CharWA strNO = new CharWA(1);
 		strNO.setArray(NumberandOri.getCharArrayFromArray());
 
-The environment setting is also sent as a String:
+The environment setting is also sent:
 
                 // Maze Parameters (Already a string)
 		char[] mazeseq = new char[] { 's' }; // Default Maze Sequence
@@ -50,7 +126,7 @@ The environment setting is also sent as a String:
 
 ## Communicating with V-REP
 
-A vrep object is created in order to communicate with the simulator, communication starts when `vrep.simxStart()` is invoked and the previously packed signals are set in the simulation.
+A `vrep` object is created in order to communicate with the simulator, communication starts when `vrep.simxStart()` is invoked and the previously packed signals are set in the simulation.
 
     // Simulator interaction start
 			remoteApi vrep = new remoteApi(); // Create simulator control object
@@ -67,6 +143,7 @@ A vrep object is created in order to communicate with the simulator, communicati
 						vrep.simx_opmode_oneshot_wait);
 				vrep.simxSetStringSignal(clientID, "Maze", strSeq,
 						vrep.simx_opmode_oneshot_wait);
+Among the `vrep.simxStart` method parameters the second one, `19997` in this case, indicates the port of the server to which the `vrep` object will connect, this port number should be checked in the simulator's *remoteApiConnections.txt* file.
 
 ##Running the simulation
 
@@ -85,7 +162,7 @@ The `RunSimulation` method starts the simulation and monitors whether the termin
 				vrep.simx_opmode_streaming);
 		out.setValue(0);
 
-The `finished` signal information may contain garbage or never be set, so an appropriate maximum time for the simulator to terminate is defined and checked every time the signals is read:
+The `finished` signal information may contain garbage or never be set, so an appropriate maximum time for the simulator to finish is defined and checked every time the signals is read:
 
     while (out.getValue() == 0) {
 			if (vrep.simxGetIntegerSignal(clientID, "finished", out,
@@ -161,23 +238,11 @@ After the simulation is run communication with the simulator server is terminate
 
     vrep.simxFinish(clientID);
 
-The total fitness is then calculated depending on the the type of test, for this example the robot is run in three different sub-environments and the fitness is calculated depending on how many sub-environments the robot is able to solve, finally the `evaluate` method returns the total fitness:
+The total fitness is then calculated depending on the the type of test, for this example no special calculations are performed so the fitness is exactly the same one that was returned from the simulator, finally the `evaluate` method returns the total fitness:
 
-double fitnessd;
+    double fitnessd;
 
-		if (fitness[0] <= (float) MaxTime * 0.01f) {
-			if (fitness[1] <= (float) MaxTime * 0.01f) {
-				if (fitness[2] <= (float) MaxTime * 0.01f) {
-					fitnessd = ((fitness[0] + fitness[1] + fitness[2]) / 3) - 4f;
-				} else {
-					fitnessd = fitness[2] - 4f;
-				}
-			} else {
-				fitnessd = fitness[1] - 2f;
-			}
-		} else {
-			fitnessd = fitness[0];
-		}
+		fitnessd = fitness;
 
                 return fitnessd;
 
@@ -199,7 +264,7 @@ If the objective function class fails to communicate with the simulator it will 
 			int clientID = vrep.simxStart("127.0.0.1", 19997 - myRank, true,
 					true, 5000, 5);
 
-			if (clientID != -1) {// Simulator interaction start
+			if (clientID != -1) {
                         .
                         .
                         .
@@ -213,18 +278,15 @@ If the objective function class fails to communicate with the simulator it will 
 			break;
 		}
 
-Also if the results data is not sent correctly or not sent at all the program will attempt to restart the simulator itself by using the `RestartSim()` method:
+Also if the data returned from the simulator is not received correctly, or not sent at all, the program will attempt to restart the simulator itself by using the `RestartSim()` method:
 
     if (rfitness[0] == -1) {
 						RestartSim(myRank, j);
 						continue;
 					}
 
-This method uses the `ProcessBuilder` class to terminate the simulator using the `killall` linux command and restarts it in headless mode with the `MazeBuilder` scene opened. Check the JEAF Main Class section to see a similar process.
+This method uses the `ProcessBuilder` class to terminate the simulator using the `killall` linux command and restarts it in headless mode with an scene opened. Check the JEAF Main Class section to see a similar process.
 
 
-
-
-#JEAF Main Class
 
 #JEAF Configuration File
