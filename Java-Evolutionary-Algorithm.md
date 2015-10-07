@@ -287,6 +287,6 @@ Also if the data returned from the simulator is not received correctly, or not s
 
 This method uses the `ProcessBuilder` class to terminate the simulator using the `killall` linux command and restarts it in headless mode with an scene opened. Check the JEAF Main Class section to see a similar process.
 
-
-
 #JEAF Configuration File
+
+The configuration file is an XML formatted file that contains all the configuration parameters for JEAF to run a specific evolutionary algorithm. 
