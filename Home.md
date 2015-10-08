@@ -22,7 +22,7 @@ In JEAF the individual encoding determines which parameters will be sent to the 
 
 The java remote API communicates with the remote API server in the V-REP simulator which executes the commands and methods specified in the Java program. Data necessary for the specific simulation to run, like the number of modules or the environment settings, is also sent using the remote API, this data is unpacked and read in the robot control script and the InitControl script which are both written in the [LUA](http://www.lua.org/) language.
 
-
+When the simulation is finished it returns the results data to the objective function by using the same path. After the objective function class receives the simulation results it returns the specific individual fitness to JEAF.
 
 
 
