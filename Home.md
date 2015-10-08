@@ -8,11 +8,10 @@ The wiki is divided into various parts:
 
 [Setting Up](Setting Up)
 
-Simulation
+[Simulation](Simulation)
 
-Evolutionary process in JEAF
+[Java Evolutionary Algorithm](Java-Evolutionary-Algorithm)
 
-Running the evolutionary process
 
 
 
