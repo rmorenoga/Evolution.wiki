@@ -10,7 +10,7 @@ The wiki is divided into various parts:
 
 [Simulation](Simulation)
 
-[Java Evolutionary Algorithm](Java-Evolutionary-Algorithm)
+[Java Program](Java-Program)
 
 The following diagram depicts how the communication between the V-REP simulator and the Java program is done:
 
