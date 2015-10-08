@@ -289,4 +289,99 @@ This method uses the `ProcessBuilder` class to terminate the simulator using the
 
 #JEAF Configuration File
 
-The configuration file is an XML formatted file that contains all the configuration parameters for JEAF to run a specific evolutionary algorithm. 
+The configuration file is an XML formatted file that contains all the configuration parameters for JEAF to run a specific evolutionary algorithm.
+
+An example configuration file can be found [here](../../blob/master/VREPControl/src/examples/EvoconfigMaze.xml). 
+
+The configuration file begins by defining the type of algorithm that JEAF is going to run as well as how the fitness is going to be compared, that is if it is going to be maximized or minimized.
+
+    <EvolutionaryAlgorithm>
+      <Class>es.udc.gii.common.eaf.algorithm.EvolutionaryStrategy</Class>
+      <Comparator>es.udc.gii.common.eaf.algorithm.fitness.comparator.MinimizingFitnessComparator</Comparator>
+
+Next the type of evaluation strategy should be defined, in the example a serial evaluation strategy is used, that means that individuals will be evaluated by the objective function one after the other.
+
+    <EvaluationStrategy>
+         <Class>es.udc.gii.common.eaf.algorithm.evaluate.SerialEvaluationStrategy</Class>
+      </EvaluationStrategy>
+
+Population size and the type of individual comes next, since the example program uses individuals described by an array of 3 real numbers, representing the controller parameters, the chromosome size is 3.
+
+    <Population>
+		 <Size>5</Size>
+			<Individual>
+			<Class> es.udc.gii.common.eaf.algorithm.population.Individual</Class>
+			<Chromosome size="3">
+			</Chromosome>
+			</Individual>
+      </Population>
+
+Next the mutation and crossover operators should be defined, in the example differential evolution is used so the operators should also define the special parameters *F* and *CR* used in this type of evolutionary strategies.
+
+    <OperatorChains>
+        <ReproductionChain>
+    	    <Operator>
+   
+    <Class>es.udc.gii.common.eaf.algorithm.operator.reproduction.mutation.EvolutionaryStrategyMutation</Class>
+   
+    <Operator>es.udc.gii.common.eaf.algorithm.operator.reproduction.mutation.de.DEMutationOperator</Operator>
+    	    <MutationStrategy>
+
+
+    <Class>es.udc.gii.common.eaf.algorithm.operator.reproduction.mutation.de.mutationStrategy.RandomDEMutationStrategy</Class>
+   			 <F>
+    			<Class>es.udc.gii.common.eaf.plugin.parameter.Constant</Class>
+    			<Value>0.9</Value>
+    		</F>
+    			<DiffVector>1</DiffVector>
+    	</MutationStrategy>
+    	<CrossOverScheme>
+ 
+    <Class>es.udc.gii.common.eaf.algorithm.operator.reproduction.mutation.de.crossover.BinCrossOverScheme</Class>
+    		<CR>
+    			<Class>es.udc.gii.common.eaf.plugin.parameter.Constant</Class>
+    			<Value>0.9</Value>
+    		</CR>
+   		</CrossOverScheme>
+    	</Operator>
+    </ReproductionChain>
+    <ReplaceChain>
+    	<Operator>
+    		    <Class>es.udc.gii.common.eaf.algorithm.operator.replace.EvolutionaryStrategyReplaceOperator</Class>
+    	</Operator>
+    </ReplaceChain>
+  </OperatorChains>
+
+The objective function class location is specified next.
+
+    <Objective>
+    	<CheckBounds/>
+    	<ObjectiveFunction>
+    	<Class>examples.CalcFitnessMaze</Class>
+    	</ObjectiveFunction>
+  </Objective>
+
+Several types of stop tests can be used, for example a maximum number of generations stop test is used here.
+
+    <StopTests>
+     <StopTest>
+     	<Class>es.udc.gii.common.eaf.stoptest.EvolveGenerationsStopTest</Class>
+     	<Generations>3</Generations>
+     </StopTest>
+  </StopTests>
+
+Finally various ways of recording the results are provided within JEAF, in the case of the example the best individual per generation and the mean of the best individual among generations are recorded by using the  `BestMeanLogTool` and `BestIndividualLogTool` classes.
+
+    <LogTool>
+     <Log>
+     	<Class>es.udc.gii.common.eaf.log.BestMeanLogTool</Class>
+     	<Folder>Testout</Folder>
+     	<Name>TestEx</Name>
+     </Log>
+     <Log>
+     	<Class>es.udc.gii.common.eaf.log.BestIndividualLogTool</Class>
+     	<Folder>Testout</Folder>
+     	<Name>BestEx</Name>
+     	<Number>1</Number>
+     </Log>
+  </LogTool>
