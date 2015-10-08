@@ -76,7 +76,7 @@ Once the evolutionary algorithm has met any of the termination criteria specifie
 
  
 
-#Objective Function
+#Objective Function Class
 
 The objective function determines how the fitness is measured. A general objective function receives the information needed to evaluate an individual or a solution in the evolutionary algorithm, evaluates it and returns the corresponding fitness. 
 
