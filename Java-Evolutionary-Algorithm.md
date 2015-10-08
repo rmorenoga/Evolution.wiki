@@ -80,7 +80,7 @@ Once the evolutionary algorithm has met any of the termination criteria specifie
 
 The objective function determines how the fitness is measured. A general objective function receives the information needed to evaluate an individual or a solution in the evolutionary algorithm, evaluates it and returns the corresponding fitness. 
 
-An objective function class example can be found [here](../../blob/master/VREPControl/src/examples/CalcFitnessMaze.java).
+An objective function class example can be found [here](../blob/master/VREPControl/src/examples/CalcFitnessMaze.java).
 
 ## Packing parameters
 The objective function class uses the `evaluate` method to evaluate an individual, this method receives and individual from the evolutionary algorithm as a real number (Double) array.  
@@ -291,7 +291,7 @@ This method uses the `ProcessBuilder` class to terminate the simulator using the
 
 The configuration file is an XML formatted file that contains all the configuration parameters for JEAF to run a specific evolutionary algorithm.
 
-An example configuration file can be found [here](../../blob/master/VREPControl/src/examples/EvoconfigMaze.xml). 
+An example configuration file can be found [here](../blob/master/VREPControl/src/examples/EvoconfigMaze.xml). 
 
 The configuration file begins by defining the type of algorithm that JEAF is going to run as well as how the fitness is going to be compared, that is if it is going to be maximized or minimized.
 
