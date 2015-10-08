@@ -2,7 +2,7 @@ The evolutionary algorithm runs on the Java side, the JEAF evolutionary algorith
 
 #JEAF Main Class
 
-A JEAF main class example can be found [here](../../blob/master/VREPControl/src/examples/EvoJEAFMaze.java).
+A JEAF main class example can be found [here](../blob/master/VREPControl/src/examples/EvoJEAFMaze.java).
  
 The JEAF main class has two main purposes, the first one is to create the objects necessary for the evolutionary algorithm to run, this also includes providing the location of the configuration file to these objects, and the second one is starting the simulator in headless mode for the simulation to run.
 
