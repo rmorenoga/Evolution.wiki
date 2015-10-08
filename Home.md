@@ -12,6 +12,10 @@ The wiki is divided into various parts:
 
 [Java Evolutionary Algorithm](Java-Evolutionary-Algorithm)
 
+The following diagram depicts how the communication between the V-REP simulator and the Java program is done:
+
+![ComDiagram](https://cloud.githubusercontent.com/assets/11059521/10379824/100b72ba-6dd6-11e5-89ed-14f4b54f2c31.png)
+
 
 
 
