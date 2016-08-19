@@ -12,7 +12,7 @@ This page is divided in two parts, how to set up an evolutionary process running
 
 The V-REP simulator can be downloaded [here](http://www.coppeliarobotics.com/downloads.html), for this project the Linux 64 bit Pro edu version is used.
 
-The simulator comes in a compressed file that can be put anywhere on the file system, we recommend to uncompress it under the /home/username/V-REP/ folder.
+The simulator comes in a compressed file that can be put anywhere on the file system, we recommend to uncompress it under the /home/username/V-REP/ folder. Starting from version 3.3.0 V-REP can be compiled to work without GUI, this is specially important when running simulations on clusters or workstations with only text based terminals; a short guide on how to compile V-REP without a GUI can be found [here](Compiling-V-REP-without-a-GUI)
 
 For JEAF to be able to communicate with the V-REP simulator the continuous remoteApi server should be activated ([V-REP manual](http://www.coppeliarobotics.com/helpFiles/)). The server should be activated by default but it is always better to check the "remoteApiConnections.txt" file inside the V-REP folder, also in this file the value of the port used to connect to the simulator server is set. 
 
