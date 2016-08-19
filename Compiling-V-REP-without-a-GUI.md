@@ -1,5 +1,3 @@
-# Compiling V-REP without a GUI
-
 Starting from [version 3.3.0](http://www.coppeliarobotics.com/helpFiles/en/versionInfo.htm) the V-REP source code can be compiled without any QT dependency for use with no Graphical User Interface (GUI). This helps when running on clusters and workstations that only come with text based terminals. This page contains a very short guide on how to compile V-REP without QT on Ubuntu, just the basic steps are showed, if there is any problem with the compilation process you can refer to the V-REP [forum](http://www.forum.coppeliarobotics.com/) or this [post](http://www.forum.coppeliarobotics.com/viewtopic.php?f=9&t=5409&p=23250&hilit=without+qt#p23250). 
 
 # Preparing to compile 
