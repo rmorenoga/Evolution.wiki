@@ -18,11 +18,27 @@ Both the [V-REP simulator](http://www.coppeliarobotics.com/downloads.html) and i
 
 The source code and the simulator come packed as compressed archives so they must be extracted to a convenient location.
 
-Last but not least, make sure the gcc or another similar compiler is installed in Ubuntu.
+Last, but not least, make sure gcc or another similar compiler is installed in Ubuntu.
 
+# Compiling 
 
+Make sure to run V-REP at least once by going to the extracted simulator folder and executing the _vrep.sh_ file, but keep it closed for the compiling process.
 
+Inside the extracted source code folder will be a folder named _v\_rep_, copy or move this folder inside the extracted simulator folder (where _vrep.sh_ is located).
 
+Inside the _v\_rep_ folder search for a file named _makefile\_noGui\_noGl_ and rename this file to _makefile_.
 
+The current _makefile_ that was just created is missing one line, just open it and insert the following line next to the lines similar to it:
 
+```shell
+gcc $(CFLAGS) -c sourceCode/mainContainers/applicationContainers/interfaceStackContainer.cpp -o interfaceStackContainer.o
+```
+
+Save the modified _makefile_.
+
+Using a terminal window go to the _v\_rep_ folder location (inside the simulator folder) and execute the _make_ command with no arguments.
+
+If the process ends with no errors a new folder inside _v\_rep_ named _lib_ should appear, inside _lib_ the shared library _libv\_rep.so_ should be present.
+
+ 
 
