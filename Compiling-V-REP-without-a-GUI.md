@@ -22,7 +22,7 @@ Last, but not least, make sure gcc or another similar compiler is installed in U
 
 # Compiling 
 
-Make sure to run V-REP at least once by going to the extracted simulator folder and executing the _vrep.sh_ file, but keep it closed for the compiling process.
+Make sure to run V-REP at least once by going to the extracted simulator folder and executing the _vrep.sh_ file from a terminal window, but keep it closed for the compiling process.
 
 Inside the extracted source code folder will be a folder named _v\_rep_, copy or move this folder inside the extracted simulator folder (where _vrep.sh_ is located).
 
@@ -36,9 +36,11 @@ gcc $(CFLAGS) -c sourceCode/mainContainers/applicationContainers/interfaceStackC
 
 Save the modified _makefile_.
 
-Using a terminal window go to the _v\_rep_ folder location (inside the simulator folder) and execute the _make_ command with no arguments.
+Using a terminal window go to the source code _v\_rep_ folder location (inside the simulator folder) and execute the _make_ command with no arguments.
 
 If the process ends with no errors a new folder inside _v\_rep_ named _lib_ should appear, inside _lib_ the shared library _libv\_rep.so_ should be present.
 
- 
+# Running the compiled V-REP
+
+To run the compiled V-REP just copy the newly created _libv\_rep.so_ file to the simulator folder (where _vrep.sh_ is located) and replace the file of the same name. Run V-REP by executing _vrep.sh_ from a terminal window, this time no GUI should be opened but you will still be able to see V-REP running in the terminal.
 
